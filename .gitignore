@@ -4,3 +4,4 @@ renders/
 *.mp4
 *.webm
 !assets/**/*.mp4
+refs/

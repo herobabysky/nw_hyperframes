@@ -7,6 +7,11 @@ Each video is its own project folder (e.g. `first-video/`), created with:
 
 Start any video work with the `/hyperframes` skill (skills live in `.claude/skills/`).
 
+When the user gives a **reference video** ("buat macam ni", "follow this style"), use the
+`/reference-motion` skill: break it into shots with `scripts/study-reference.sh`,
+rebuild shot by shot with the user's own assets, then check with
+`scripts/compare-to-reference.sh`. References live in `refs/` (gitignored, never committed).
+
 ## Environment notes
 - `cdn.jsdelivr.net` is blocked by the cloud network policy. Never load GSAP or other
   libraries from a CDN — vendor them into `<project>/assets/vendor/` via `npm pack`

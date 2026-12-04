@@ -12,6 +12,16 @@ When the user gives a **reference video** ("buat macam ni", "follow this style")
 rebuild shot by shot with the user's own assets, then check with
 `scripts/compare-to-reference.sh`. References live in `refs/` (gitignored, never committed).
 
+## Viral formats (Piratex + rea-video)
+- Find formats: Piratex `trending_now` with `language: "en"` (the saved profile pool is Russian).
+  `xray_video` with `include: ["video"]` gives an mp4 link on media.piratex.ai (allowed in the
+  `nw_hyperframes` environment). Save references to `refs/<name>/`.
+- Break them down: `/rea-video` skill; install the CLI with `scripts/setup-rea-video.sh`, then
+  `rea-video decompose <video> -o refs/<name>/out --lang en` (no VLM key: review frames yourself).
+- Brand kit "Naizwork" (Canva): navy #132234, blush #FFD1D1, ink #161A2D, white; bold geometric
+  sans headlines (Inter Tight here), italic serif accents (Lora Italic), thin white rule + pink tick.
+  First adaptation: `cfo-vs-vcfo/` (from the "Rent or buy it?" format).
+
 ## Animation skills (tools/animation-skills)
 Vendored from https://github.com/artemnovitckii/claude-animation-skills (MIT; commit in
 `tools/animation-skills/UPSTREAM_COMMIT`), linked into `.claude/skills/`: `/graph`, `/map-route`,

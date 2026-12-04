@@ -26,7 +26,8 @@ Skill copied from https://github.com/dmtrKovalenko/fframes (MIT; commit in
 `.claude/skills/fframes-video/UPSTREAM_COMMIT`). Run `scripts/setup-fframes.sh` once per session
 before using it (system libs, newer Rust, `cargo-fframes`). In cloud sessions: no GPU, so create
 projects with `--backend cpu`, and `export FFMPEG_FORCE_BUILD=1` before building (the prebuilt
-FFmpeg links x264 build 163; Ubuntu ships 164). Keep fframes projects out of git `target/` dirs.
+FFmpeg links x264 build 163; Ubuntu ships 164). Verified: first build ~8.5 min, then a 6 s
+portrait clip renders in ~2.3 s on CPU. `target/` is gitignored.
 
 ## Environment notes
 - `cdn.jsdelivr.net` is blocked by the cloud network policy. Never load GSAP or other

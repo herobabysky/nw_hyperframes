@@ -21,6 +21,13 @@ Vendored from https://github.com/artemnovitckii/claude-animation-skills (MIT; co
 Local patch: `kit/anim.py` uses hyperframes@0.8.155 (upstream 0.8.34 won't install). Re-apply it after updating.
 `/stick-figure` and `/zach-d-films` voiceovers need `--voice` (~1 GB of models from GitHub releases).
 
+## fframes (Rust video framework, /fframes-video skill)
+Skill copied from https://github.com/dmtrKovalenko/fframes (MIT; commit in
+`.claude/skills/fframes-video/UPSTREAM_COMMIT`). Run `scripts/setup-fframes.sh` once per session
+before using it (system libs, newer Rust, `cargo-fframes`). In cloud sessions: no GPU, so create
+projects with `--backend cpu`, and `export FFMPEG_FORCE_BUILD=1` before building (the prebuilt
+FFmpeg links x264 build 163; Ubuntu ships 164). Keep fframes projects out of git `target/` dirs.
+
 ## Environment notes
 - `cdn.jsdelivr.net` is blocked by the cloud network policy. Never load GSAP or other
   libraries from a CDN — vendor them into `<project>/assets/vendor/` via `npm pack`

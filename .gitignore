@@ -5,3 +5,4 @@ renders/
 *.webm
 !assets/**/*.mp4
 refs/
+target/

@@ -53,7 +53,12 @@
           <div class="medal" id="c1-medal">2</div>
           <div class="stem" id="c1-stem"></div>
           <div class="label" id="c1-label">Decide at the speed<br />of information</div>
-          <svg class="art" viewBox="0 0 1080 760">
+          <svg class="art" viewBox="0 0 1080 760" style="transform:scale(1.2);transform-origin:50% 100%;bottom:170px">
+            <circle class="rip st g" cx="540" cy="440" r="250" />
+            <circle class="rip st g" cx="540" cy="440" r="250" />
+            <circle class="rip st g" cx="540" cy="440" r="250" />
+            <circle class="rip st g" cx="540" cy="440" r="250" />
+            <circle class="rip st g" cx="540" cy="440" r="250" />
             <g id="c1-watch">
               <rect class="st" x="500" y="150" width="80" height="46" rx="10" />
               <circle class="st" cx="540" cy="440" r="250" pathLength="1" id="c1-ring" />
@@ -75,7 +80,7 @@
             <span class="l" id="c2-a">Leaders who wait</span>
             <span class="l w" id="c2-b">are ineffective</span>
           </div>
-          <svg class="art" viewBox="0 0 1080 760">
+          <svg class="art" viewBox="0 0 1080 760" style="transform:scale(1.15);transform-origin:50% 100%;bottom:170px">
             <g id="c2-glass">
               <line class="st" x1="330" y1="70" x2="750" y2="70" />
               <line class="st" x1="330" y1="690" x2="750" y2="690" />
@@ -104,6 +109,7 @@
               <line class="st" x1="640" y1="150" x2="640" y2="40" />
               <path class="fillw" d="M640 40 L730 68 L640 96 Z" />
             </g>
+            <circle class="rip3 st g" cx="640" cy="150" r="30" /><circle class="rip3 st g" cx="640" cy="150" r="30" /><circle class="rip3 st g" cx="640" cy="150" r="30" />
             <circle class="fillw" id="c3-dot" cx="120" cy="700" r="14" />
           </svg>
         </div>
@@ -126,6 +132,7 @@
             <rect class="fillg c4bar" x="620" y="240" width="110" height="460" style="stroke:#b08d57;stroke-width:3" />
             <rect class="fillg c4bar" x="780" y="130" width="110" height="570" style="stroke:#b08d57;stroke-width:3" />
             <path class="st w" id="c4-line" pathLength="1" d="M110 480 C260 420 330 380 515 300 C650 220 760 130 900 60" />
+            <circle class="rip4 st g" cx="900" cy="60" r="30" /><circle class="rip4 st g" cx="900" cy="60" r="30" /><circle class="rip4 st g" cx="900" cy="60" r="30" />
             <path class="st w" id="c4-arrow" d="M840 56 L912 52 L890 118" />
           </svg>
         </div>
@@ -153,7 +160,7 @@
       const wipe = (id, start, dur, first) => {
         const w = `#${id} .wrap`;
         if (!first) tl.fromTo(w, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 0.45, ease: "power3.inOut" }, start);
-        tl.to(w, { clipPath: "inset(100% 0 0 0)", duration: 0.4, ease: "power3.inOut" }, start + dur - 0.4);
+        // no exit wipe: it would uncover the original card underneath; hard cut to footage instead
       };
       const rise = (sel, t, d = 0.6) => tl.fromTo(sel, { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: d, ease: "power3.out" }, t);
 
@@ -166,7 +173,7 @@
       rise("#c1-label", 1.2);
       tl.fromTo("#c1-ring", { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.4, ease: "power2.inOut" }, 1.4);
       tl.fromTo("#c1-watch > rect, #c1-watch > circle:nth-of-type(2), #c1-ticks line", { opacity: 0 }, { opacity: 1, duration: 0.5, stagger: 0.03 }, 1.8);
-      tl.fromTo("#c1-hand", { rotation: 0, svgOrigin: "540 440" }, { rotation: 300, svgOrigin: "540 440", duration: 3.6, ease: "power1.inOut" }, 1.6);
+      tl.fromTo("#c1-hand", { rotation: 0, svgOrigin: "540 440" }, { rotation: 720, svgOrigin: "540 440", duration: 4.0, ease: "none" }, 1.6);
 
       // ---- C2
       wipe("c2", 19.85, 5.2);
@@ -198,6 +205,34 @@
       tl.fromTo(".c4bar", { scaleY: 0, svgOrigin: "0 700" }, { scaleY: 1, duration: 0.6, ease: "power3.out", stagger: 0.18 }, 49.2);
       tl.fromTo("#c4-line", { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.6, ease: "power2.inOut" }, 49.4);
       tl.fromTo("#c4-arrow", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 50.9);
+
+
+      // ---- ambient motion: drifting gold particles + ripples (deterministic)
+      let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      [["c1",0,5.85],["c2",19.85,5.2],["c3",35.89,6.8],["c4",47.72,5.73]].forEach(([id, st, du]) => {
+        const wrap = document.getElementById(id).querySelector(".wrap");
+        for (let i = 0; i < 16; i++) {
+          const d = document.createElement("div");
+          const sz = 5 + rnd() * 9;
+          d.style.cssText = `position:absolute;border-radius:50%;background:#b08d57;width:${sz}px;height:${sz}px;left:${60 + rnd() * 960}px;top:${900 + rnd() * 900}px;opacity:0`;
+          wrap.appendChild(d);
+          const t0 = st + rnd() * 1.2;
+          tl.to(d, { y: -(350 + rnd() * 450), duration: Math.max(1, st + du - t0 - 0.3), ease: "none" }, t0);
+          tl.fromTo(d, { opacity: 0 }, { keyframes: [{ opacity: 0.55, duration: 0.8 }, { opacity: 0.55, duration: Math.max(0.2, st + du - t0 - 1.9) }, { opacity: 0, duration: 0.8 }] }, t0);
+        }
+      });
+      const ripples = (sel, org, t0, n, gap, to) => document.querySelectorAll(sel).forEach((el, i) => {
+        if (i >= n) return;
+        tl.fromTo(el, { scale: 1, svgOrigin: org, opacity: 0.7 }, { scale: to, svgOrigin: org, opacity: 0, duration: 1.4, ease: "power1.out" }, t0 + i * gap);
+      });
+      ripples(".rip", "540 440", 1.9, 5, 0.75, 1.55);
+      ripples(".rip3", "640 150", 41.2, 3, 0.5, 6);
+      ripples(".rip4", "900 60", 51.0, 3, 0.55, 6);
+      // gentle pulses so nothing sits still
+      tl.to("#c1-medal", { scale: 1.08, duration: 0.5, yoyo: true, repeat: 7, ease: "sine.inOut" }, 1.2);
+      tl.to("#c3-flag", { rotation: 6, svgOrigin: "640 150", duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut" }, 41.8);
+      tl.to("#c4-arrow", { x: 10, y: -8, duration: 0.4, yoyo: true, repeat: 5, ease: "sine.inOut" }, 51.2);
+      tl.to(".c4bar", { scaleY: 1.04, svgOrigin: "0 700", duration: 0.5, yoyo: true, repeat: 3, stagger: 0.1, ease: "sine.inOut" }, 51.4);
 
       window.__timelines["main"] = tl;
       tl.seek(0);

@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Naizwork Solutions: what we do</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Albert Sans"; font-weight: 400; src: url("assets/fonts/albert-sans-latin-400-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Albert Sans"; font-weight: 500; src: url("assets/fonts/albert-sans-latin-500-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Albert Sans"; font-weight: 600; src: url("assets/fonts/albert-sans-latin-600-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Albert Sans"; font-weight: 700; src: url("assets/fonts/albert-sans-latin-700-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Playfair Display"; font-weight: 500; font-style: italic; src: url("assets/fonts/playfair-display-latin-500-italic.woff2") format("woff2"); }
+
+      :root { --navy: #132234; --paper: #fbfaf8; --blush: #ffd1d1; --mist: #a9b4c4; --line: #3b4b60; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--navy); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--navy); color: var(--paper); font-family: "Albert Sans", sans-serif; }
+      .layer { position: absolute; inset: 0; }
+      .scene { position: absolute; inset: 0; }
+      .in { position: absolute; inset: 0; padding: 330px 96px 0; }
+      .it { font-family: "Playfair Display", serif; font-style: italic; font-weight: 500; }
+      h1, h2 { font-weight: 600; letter-spacing: -0.03em; line-height: 1.12; }
+      .ln { display: block; }
+      .hl { display: inline-block; position: relative; padding: 0 22px 8px; margin-left: -6px; color: var(--navy); }
+      .hl i { position: absolute; inset: 14px 0 0; border-radius: 16px; background: var(--blush); transform-origin: 0 50%; }
+      .hl b { position: relative; font-weight: inherit; }
+      .pill { display: inline-block; border: 2px solid currentColor; border-radius: 99px; padding: 12px 30px 14px; font-size: 32px; font-weight: 500; }
+
+      /* chrome */
+      #brand { position: absolute; left: 96px; top: 186px; font-size: 36px; font-weight: 600; }
+      #rule { position: absolute; left: 96px; top: 262px; width: 888px; height: 2px; background: currentColor; opacity: 0.45; transform-origin: 0 50%; }
+
+      /* 1 ledger */
+      #s1 h1 { font-size: 118px; }
+      #s1 .in { padding-top: 250px; }
+      #lost { margin-top: 48px; }
+      #ledger { position: absolute; left: 96px; right: 96px; top: 960px; }
+      .row { display: flex; align-items: center; height: 78px; font-size: 38px; color: var(--mist); border-bottom: 2px solid var(--line); font-variant-numeric: tabular-nums; }
+      .row span:first-child { flex: 1; }
+      .row svg { width: 38px; height: 38px; margin-left: 36px; }
+
+      /* 2 intro */
+      #s2 .in { padding-top: 1120px; }
+      #s2 h1 { font-size: 124px; }
+      #s2 .stack { position: relative; height: 300px; }
+      #s2 .stack h1 { position: absolute; left: 0; top: 0; width: 100%; }
+
+      /* 3 vcfo */
+      #s3 h2 { font-size: 126px; margin-top: 38px; }
+      #s3 .sub { font-size: 50px; margin-top: 38px; color: var(--paper); }
+      .duty { display: flex; align-items: center; justify-content: space-between; height: 158px; border-top: 2px solid var(--line); }
+      .duty p { font-size: 70px; font-weight: 500; letter-spacing: -0.02em; }
+      .duty svg { width: 380px; height: 110px; overflow: visible; }
+      #duties { margin-top: 56px; }
+
+      /* 4 migration */
+      #s4 h2 { font-size: 112px; }
+      #state { position: absolute; left: 96px; top: 772px; width: 888px; height: 70px; }
+      #state p { position: absolute; left: 0; top: 0; font-size: 50px; }
+      #card { position: absolute; left: 96px; top: 866px; width: 888px; height: 680px; border-radius: 28px; background: var(--paper); transform-origin: 50% 0; }
+      .slip { position: absolute; left: 96px; width: 888px; height: 170px; border-radius: 28px; background: var(--paper); color: var(--navy); display: flex; align-items: center; padding: 0 48px; }
+      .slip .clean { font-size: 50px; font-weight: 600; letter-spacing: -0.02em; flex: 1; }
+      .slip .mess { position: absolute; left: 48px; top: 48px; width: 700px; height: 74px; }
+      .slip .mess i { position: absolute; height: 24px; border-radius: 12px; background: #b9c0ca; }
+      .slip svg { width: 60px; height: 60px; }
+      .slip .rl { position: absolute; left: 48px; right: 48px; bottom: 0; height: 2px; background: #d9dce1; }
+      .slip .wash { position: absolute; inset: 0; border-radius: 0 0 28px 28px; background: var(--blush); }
+      .slip > .clean, .slip > svg { position: relative; }
+
+      /* 5 call */
+      #s5 h2 { font-size: 176px; }
+      #s5 .sub { font-size: 50px; margin-top: 26px; }
+      .q { position: absolute; font-size: 66px; line-height: 1.2; padding: 40px 54px 50px; border-radius: 48px; }
+      #q1 { left: 96px; top: 770px; background: #24374f; border-bottom-left-radius: 8px; transform-origin: 0 100%; }
+      #q2 { right: 96px; top: 1010px; background: var(--paper); color: var(--navy); border-bottom-right-radius: 8px; transform-origin: 100% 100%; }
+      #q3 { left: 96px; top: 1250px; background: var(--blush); color: var(--navy); border-bottom-left-radius: 8px; transform-origin: 0 100%; }
+
+      /* 6 lab */
+      #s6 { color: var(--navy); }
+      #s6 h2 { font-size: 218px; margin-top: 34px; margin-left: -8px; }
+      #who { margin-top: 56px; }
+      #who p { font-size: 80px; line-height: 1.3; }
+      #what { margin-top: 70px; font-size: 62px; font-weight: 600; line-height: 1.18; letter-spacing: -0.02em; width: 800px; }
+      #comb { position: absolute; left: 0; top: 1360px; width: 1080px; height: 560px; }
+
+      /* 7 close */
+      .way { position: absolute; left: 330px; height: 150px; display: flex; flex-direction: column; justify-content: center; }
+      .way b { font-size: 62px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+      .way span { font-size: 38px; color: var(--mist); margin-top: 8px; }
+      .mid { position: absolute; left: 60px; width: 960px; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="65.1" data-width="1080" data-height="1920">
+      <svg id="hexes" class="layer" viewBox="0 0 1080 1920" width="1080" height="1920" aria-hidden="true">
+        <g id="cloud" data-layout-allow-overflow>
+          <g fill="#fcfcfc">
+            <circle cx="-474" cy="178.500" r="200" /><circle cx="-262" cy="-77" r="168" />
+            <circle cx="140" cy="-111" r="268" /><circle cx="467" cy="170.500" r="208" />
+            <rect x="-474" y="60" width="941" height="318.500" /><rect x="-300" y="-80" width="560" height="200" />
+          </g>
+        </g>
+        <g id="h1" class="hx"><polygon points="-73.500,-133 73.500,-133 146.500,0 73.500,133 -73.500,133 -146.500,0" fill="#35466a" stroke="#fbfaf8" stroke-width="3" /><text class="num" text-anchor="middle" y="38">1</text></g>
+        <g id="h2" class="hx"><polygon points="-73.500,-133 73.500,-133 146.500,0 73.500,133 -73.500,133 -146.500,0" fill="#48525e" fill-opacity="0.96" stroke="#fbfaf8" stroke-width="3" /><text class="num" text-anchor="middle" y="38">2</text></g>
+        <g id="h3" class="hx"><polygon points="-73.500,-133 73.500,-133 146.500,0 73.500,133 -73.500,133 -146.500,0" fill="#60656f" fill-opacity="0.96" stroke="#fbfaf8" stroke-width="3" /><text class="num" text-anchor="middle" y="38">3</text></g>
+        <g id="h4" class="hx"><polygon points="-73.500,-133 73.500,-133 146.500,0 73.500,133 -73.500,133 -146.500,0" fill="#ffd1d1" stroke="#fbfaf8" stroke-width="3" /><text class="num" text-anchor="middle" y="38" style="fill: #132234">4</text></g>
+      </svg>
+      <style>.num { font-family: "Playfair Display", serif; font-style: italic; font-weight: 500; font-size: 118px; fill: #fbfaf8; }</style>
+
+      <div id="s1" class="scene clip" data-start="0" data-duration="5.1" data-track-index="1">
+        <div class="in">
+          <h1><span class="ln a">Your books can</span><span class="ln a">be up to date.</span></h1>
+          <h1 id="lost"><span class="ln b">And you can still</span><span class="ln b">feel <span class="hl"><i></i><b>lost</b></span> in them.</span></h1>
+          <div id="ledger" data-layout-allow-overlap data-layout-allow-overflow></div>
+        </div>
+      </div>
+
+      <div id="s2" class="scene clip" data-start="5.1" data-duration="5.3" data-track-index="1">
+        <div class="in"><div class="stack">
+          <h1 id="s2a"><span class="ln">Naizwork</span><span class="ln">Solutions</span></h1>
+          <h1 id="s2b"><span class="ln">Here’s exactly</span><span class="ln"><span class="hl"><i></i><b>what we do.</b></span></span></h1>
+        </div></div>
+      </div>
+
+      <div id="s3" class="scene clip" data-start="10.4" data-duration="13.6" data-track-index="1">
+        <div class="in">
+          <span class="pill">The core</span>
+          <h2><span class="ln">Strategic</span><span class="ln"><span class="hl"><i></i><b>VCFO</b></span> Retainer</span></h2>
+          <p class="sub">Your full accounting function.</p>
+          <div id="duties">
+            <div class="duty" id="d1"><p>Reconcile</p><svg viewBox="0 0 380 110"><g class="top" fill="#a9b4c4"><rect x="0" y="8" width="86" height="38" rx="8"/><rect x="98" y="8" width="130" height="38" rx="8"/><rect x="240" y="8" width="60" height="38" rx="8"/><rect x="312" y="8" width="68" height="38" rx="8"/></g><g class="bot" fill="#ffd1d1"><rect x="0" y="62" width="86" height="38" rx="8"/><rect x="98" y="62" width="130" height="38" rx="8"/><rect x="240" y="62" width="60" height="38" rx="8"/><rect x="312" y="62" width="68" height="38" rx="8"/></g></svg></div>
+            <div class="duty" id="d2"><p>Monitor</p><svg viewBox="0 0 380 110"><path class="draw" d="M4 86 L62 62 L118 74 L176 40 L236 54 L300 22 L364 30" pathLength="1" fill="none" stroke="#fbfaf8" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1 1"/><circle class="dot" cx="364" cy="30" r="13" fill="#ffd1d1"/></svg></div>
+            <div class="duty" id="d3"><p>Report</p><svg viewBox="0 0 380 110" fill="#a9b4c4"><rect class="bar" x="0" y="60" width="50" height="46" rx="8"/><rect class="bar" x="66" y="44" width="50" height="62" rx="8"/><rect class="bar" x="132" y="52" width="50" height="54" rx="8"/><rect class="bar" x="198" y="30" width="50" height="76" rx="8"/><rect class="bar" x="264" y="36" width="50" height="70" rx="8"/><rect class="bar" x="330" y="8" width="50" height="98" rx="8" fill="#ffd1d1"/></svg></div>
+            <div class="duty" id="d4"><p>Flag it early</p><svg viewBox="0 0 380 110"><path class="draw" d="M4 40 C70 22 130 30 206 34" pathLength="1" fill="none" stroke="#fbfaf8" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 1"/><path class="risk" d="M206 34 C270 38 310 60 376 104" fill="none" stroke="#a9b4c4" stroke-width="5" stroke-linecap="round" stroke-dasharray="4 16"/><circle class="ring" cx="206" cy="34" r="30" fill="none" stroke="#ffd1d1" stroke-width="4"/><circle class="dot" cx="206" cy="34" r="15" fill="#ffd1d1"/></svg></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="s4" class="scene clip" data-start="24" data-duration="12.1" data-track-index="1">
+        <div class="in">
+          <h2><span class="ln">Cloud accounting</span><span class="ln">setup &amp;</span><span class="ln"><span class="hl"><i></i><b>migration</b></span></span></h2>
+          <div id="state"><p class="it" id="st1">Before the switch</p><p class="it" id="st2">Done right</p></div>
+          <div id="card"></div>
+          <div class="slip" style="top: 866px"><div class="mess"><i style="left:0;top:0;width:420px"></i><i style="left:0;top:48px;width:260px"></i></div><span class="rl"></span><span class="clean">Opening balances match</span><svg viewBox="0 0 60 60"><path class="ck" d="M12 32 L26 45 L49 17" /></svg></div>
+          <div class="slip" style="top: 1036px"><div class="mess"><i style="left:0;top:0;width:300px"></i><i style="left:340px;top:0;width:220px"></i><i style="left:0;top:48px;width:480px"></i></div><span class="rl"></span><span class="clean">Every bank account reconciles</span><svg viewBox="0 0 60 60"><path class="ck" d="M12 32 L26 45 L49 17" /></svg></div>
+          <div class="slip" style="top: 1206px"><div class="mess"><i style="left:0;top:0;width:560px"></i><i style="left:0;top:48px;width:180px"></i></div><span class="rl"></span><span class="clean">Month-end is written down</span><svg viewBox="0 0 60 60"><path class="ck" d="M12 32 L26 45 L49 17" /></svg></div>
+          <div class="slip" style="top: 1376px"><div class="mess"><i style="left:0;top:0;width:240px"></i><i style="left:0;top:48px;width:520px"></i></div><span class="wash"></span><span class="clean">It runs without you</span><svg viewBox="0 0 60 60"><path class="ck" d="M12 32 L26 45 L49 17" /></svg></div>
+        </div>
+      </div>
+      <style>.ck { fill: none; stroke: #132234; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 60 60; }</style>
+
+      <div id="s5" class="scene clip" data-start="36.1" data-duration="8.5" data-track-index="1">
+        <div class="in">
+          <h2>Q+A <span class="hl"><i></i><b>Call</b></span></h2>
+          <p class="sub">One focused conversation.</p>
+          <p class="q it" id="q1">Is my bookkeeping right?</p>
+          <p class="q it" id="q2">Am I ready for tax?</p>
+          <p class="q it" id="q3">How do I pay myself?</p>
+        </div>
+      </div>
+
+      <div id="s6" class="scene clip" data-start="44.3" data-duration="11.8" data-track-index="1">
+        <svg id="comb" data-layout-allow-overflow viewBox="0 0 1080 560" aria-hidden="true"></svg>
+        <div class="in">
+          <span class="pill">Coming soon</span>
+          <h2>Naiz Lab</h2>
+          <div id="who"><p class="it">for bookkeepers</p><p class="it">junior accountants</p><p class="it">finance professionals</p></div>
+          <p id="what">Build an AI-powered practice, without starting from scratch.</p>
+        </div>
+      </div>
+
+      <div id="s7" class="scene clip" data-start="56.1" data-duration="9" data-track-index="1">
+        <div class="layer" id="ways">
+          <div class="way" style="top: 445px"><b>VCFO Retainer</b><span>Your full accounting function</span></div>
+          <div class="way" style="top: 685px"><b>Setup &amp; Migration</b><span>A guided move to the cloud</span></div>
+          <div class="way" style="top: 925px"><b>Q+A Call</b><span>One focused conversation</span></div>
+          <div class="way" style="top: 1165px"><b>Naiz Lab</b><span>Coming soon</span></div>
+        </div>
+        <h1 class="mid" id="clar" style="top: 1090px; font-size: 104px">One result: <span class="hl" style="margin-left: 0"><i></i><b>clarity.</b></span></h1>
+        <h1 class="mid" id="wm" style="top: 1060px; font-size: 104px">Naizwork Solutions</h1>
+        <p class="mid it" id="tag" style="top: 1206px; font-size: 68px; color: var(--blush)">Grace in the Sync</p>
+        <p class="mid" id="url" style="top: 1390px; font-size: 44px; font-weight: 500">www.naizwork.com</p>
+      </div>
+
+      <div id="chrome" class="layer"><p id="brand">Naizwork Solutions</p><div id="rule"></div></div>
+
+      <audio id="vo" src="assets/audio/narration.mp3" data-start="0" data-duration="65.1" data-track-index="8" data-volume="1"></audio>
+      <audio id="fx" src="assets/audio/transitions.mp3" data-start="0" data-duration="65.1" data-track-index="9" data-volume="0.5"></audio>
+    </div>
+
+    <script>
+      const $ = (s) => gsap.utils.toArray(s);
+      const NAVY = "#132234", PAPER = "#fbfaf8", BLUSH = "#ffd1d1";
+      const HOME = ["#35466a", "#48525e", "#60656f", "#ffd1d1"];
+
+      // ledger rows (illustrative figures)
+      document.getElementById("ledger").innerHTML = [
+        ["Sales invoices", "48,210.00"], ["Supplier bills", "17,945.60"], ["Payroll", "21,300.00"], ["Rent", "4,500.00"],
+        ["Loan repayment", "3,120.00"], ["Subscriptions", "864.90"], ["Petty cash", "312.45"], ["Bank charges", "58.20"],
+      ].map((r) => `<div class="row" data-layout-allow-overlap><span data-layout-allow-overlap>${r[0]}</span><span data-layout-allow-overlap>${r[1]}</span><svg viewBox="0 0 60 60"><path d="M12 32 L26 45 L49 17" fill="none" stroke="#ffd1d1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="60 60"/></svg></div>`).join("");
+
+      // honeycomb for the lab scene
+      (function () {
+        let out = "";
+        for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) {
+          const x = 60 + c * 196, y = 150 + r * 178 + (c % 2 ? 89 : 0), on = (c === 4 && r === 1) || (c === 1 && r === 2);
+          out += `<g data-layout-allow-overflow transform="translate(${x} ${y})"><polygon class="cell" points="-61,-85 61,-85 122,0 61,85 -61,85 -122,0" fill="${on ? NAVY : "none"}" fill-opacity="${on ? 0.12 : 0}" stroke="${NAVY}" stroke-opacity="0.22" stroke-width="3"/></g>`;
+        }
+        document.getElementById("comb").innerHTML = out;
+      })();
+
+      const tl = gsap.timeline({ paused: true });
+      const ft = (t, a, b, at) => tl.fromTo(t, a, b, at);
+      const box = (scope, at) => ft(`${scope} .hl i`, { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.inOut" }, at);
+      const H = ["#h1", "#h2", "#h3", "#h4"];
+      const poly = (i) => `${H[i]} polygon`;
+      const place = (pos, at, dur, ease, stag = 0.05) =>
+        H.forEach((h, i) => tl.to(h, { x: pos[i][0], y: pos[i][1], scale: pos[i][2], duration: dur, ease }, at + i * stag));
+
+      // logo geometry, measured from the real logo file
+      const logo = (cx, cy, s) => [[-266.5, 139.5], [-107.5, 244.5], [76, 159.5], [183.5, 4]].map(([x, y]) => [cx + x * s, cy + y * s, s]);
+
+      gsap.set("#cloud, .hx", { svgOrigin: "0 0" });
+      gsap.set("#cloud", { x: 540, y: 640, scale: 0.62, opacity: 0 });
+      gsap.set(".num", { opacity: 0 });
+      H.forEach((h, i) => { const p = logo(581, 560, 1.05)[i]; gsap.set(h, { x: p[0], y: p[1] - 160, scale: 0.6, opacity: 0 }); });
+      gsap.set("#chrome", { opacity: 0 });
+
+      /* 1: ledger */
+      ft("#s1 .a", { y: 26 }, { y: 0, duration: 0.7, stagger: 0.08, ease: "power3.out" }, 0);
+      ft(".row", { opacity: 0.35 }, { opacity: 1, duration: 0.4, stagger: 0.05, ease: "none" }, 0);
+      ft(".row path", { strokeDashoffset: 60 }, { strokeDashoffset: 0, duration: 0.25, stagger: 0.17, ease: "power2.out" }, 0.5);
+      ft("#s1 .b", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.7, stagger: 0.14, ease: "expo.out" }, 2.6);
+      box("#s1", 3.45);
+      $(".row").forEach((r, i) => tl.to(r, { x: [70, -110, 40, -60, 120, -40, 90, -90][i], y: [30, 60, -26, 74, 18, 84, 10, 50][i], filter: "blur(9px)", opacity: 0.45, duration: 2.1, ease: "sine.inOut" }, 2.7));
+      tl.to("#s1 .in", { opacity: 0, duration: 0.3, ease: "power2.in" }, 4.75);
+
+      /* 2: four hexagons */
+      { const p = logo(581, 560, 1.05);
+        H.forEach((h, i) => tl.to(h, { y: p[i][1], scale: 1.05, opacity: 1, duration: 0.8, ease: "expo.out" }, 5.05 + i * 0.12)); }
+      ft("#s2a .ln", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.1, ease: "power3.out" }, 5.4);
+      tl.to("#s2a", { opacity: 0, x: -40, duration: 0.3, ease: "power2.in" }, 7.65);
+      place([[186, 640, 0.76], [422, 820, 0.76], [658, 640, 0.76], [894, 820, 0.76]], 7.8, 0.9, "power3.inOut");
+      tl.to(".num", { opacity: 1, duration: 0.4, stagger: 0.1, ease: "none" }, 8.4);
+      ft("#s2b .ln", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.6, stagger: 0.12, ease: "expo.out" }, 8.05);
+      box("#s2b", 8.7);
+      tl.to("#s2 .in", { opacity: 0, duration: 0.3, ease: "power2.in" }, 10.05);
+
+      /* chapter rail */
+      const rail = (active, at, dur) => H.forEach((h, i) => {
+        const on = i === active;
+        tl.to(h, { x: 742 + i * 72, y: 208, scale: on ? 0.235 : 0.17, opacity: on ? 1 : 0.6, duration: dur, ease: "power3.inOut" }, at + i * 0.03);
+        tl.to(poly(i), { fill: on ? BLUSH : NAVY, strokeWidth: on ? 0 : 12, duration: dur, ease: "none" }, at + i * 0.03);
+      });
+      tl.to(".num", { opacity: 0, duration: 0.25, ease: "none" }, 10.1);
+      rail(0, 10.1, 0.9);
+      tl.to("#chrome", { opacity: 1, duration: 0.5, ease: "none" }, 10.6);
+      ft("#rule", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "expo.out" }, 10.6);
+
+      /* 3: VCFO */
+      ft("#s3 .pill", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45, ease: "power2.out" }, 11.0);
+      ft("#s3 h2 .ln", { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.14, ease: "power4.out" }, 11.75);
+      box("#s3", 12.7);
+      ft("#s3 .sub", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, 14.6);
+      ["#d1", "#d2", "#d3", "#d4"].forEach((d, i) => ft(d, { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, [17.15, 18.0, 18.9, 20.05][i]));
+      ft("#d1 .top", { x: 46 }, { x: 0, duration: 0.8, ease: "back.out(1.4)" }, 17.45);
+      ft("#d1 .bot", { x: -40 }, { x: 0, duration: 0.8, ease: "back.out(1.4)" }, 17.45);
+      ft("#d2 .draw", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.0, ease: "power1.inOut" }, 18.1);
+      ft("#d2 .dot", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, 19.05);
+      ft("#d3 .bar", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.55, stagger: 0.07, ease: "expo.out" }, 19.0);
+      ft("#d4 .draw", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.7, ease: "power1.out" }, 20.2);
+      ft("#d4 .dot", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.45, ease: "back.out(2.4)" }, 20.8);
+      ft("#d4 .ring", { scale: 0.4, opacity: 1, transformOrigin: "50% 50%" }, { scale: 1.7, opacity: 0, duration: 0.9, repeat: 2, ease: "power1.out" }, 20.9);
+      ft("#d4 .risk", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "none" }, 21.9);
+      tl.to("#s3 .in", { opacity: 0, y: -40, duration: 0.35, ease: "power2.in" }, 23.62);
+
+      /* 4: migration */
+      rail(1, 23.8, 0.6);
+      ft("#s4 h2 .ln", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.7, stagger: 0.18, ease: "power4.out" }, 24.6);
+      box("#s4 h2", 26.4);
+      ft("#st1", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, 27.4);
+      const MESS = [[-26, 26, -5], [34, 6, 4], [-14, -30, -3], [28, -20, 6]];
+      $(".slip").forEach((s, i) => {
+        const [x, y, r] = MESS[i];
+        ft(s, { x: x * 8, y: y + 260, rotation: r * 3, opacity: 0, scale: 0.86 }, { x, y, rotation: r, opacity: 1, scale: 0.86, duration: 0.7, ease: "back.out(1.2)" }, 27.35 + i * 0.13);
+        tl.to(s, { x: x * 1.5, rotation: r * 1.35, duration: 1.7, ease: "sine.inOut" }, 28.55);
+        tl.to(s, { x: 0, y: 0, rotation: 0, scale: 1, duration: 0.75, ease: "expo.inOut" }, 30.3 + i * 0.08);
+      });
+      tl.to(".slip .mess", { opacity: 0, duration: 0.25, ease: "none" }, 30.65);
+      ft(".slip .clean", { opacity: 0 }, { opacity: 1, duration: 0.35, stagger: 0.09, ease: "none" }, 30.85);
+      ft(".slip .rl", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, 31.05);
+      ft("#card", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, 31.05);
+      tl.to("#st1", { opacity: 0, duration: 0.25, ease: "none" }, 30.3);
+      ft("#st2", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }, 30.75);
+      ft(".slip .ck", { strokeDashoffset: 60 }, { strokeDashoffset: 0, duration: 0.35, ease: "power2.out", stagger: (i) => [0, 0.35, 0.7, 2.6][i] }, 31.5);
+      ft(".slip .wash", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.6, ease: "power3.inOut" }, 33.95);
+      tl.to("#s4 .in", { opacity: 0, y: -40, duration: 0.35, ease: "power2.in" }, 35.72);
+
+      /* 5: call */
+      rail(2, 35.9, 0.6);
+      ft("#s5 h2", { opacity: 0, scale: 0.9, transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, duration: 0.7, ease: "expo.out" }, 36.6);
+      box("#s5", 37.35);
+      ft("#s5 .sub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "sine.out" }, 38.5);
+      [["#q1", 40.2, "back.out(1.5)"], ["#q2", 41.05, "expo.out"], ["#q3", 42.1, "back.out(1.7)"]].forEach(([q, at, ease]) =>
+        ft(q, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.55, ease }, at));
+      tl.to("#s5 .in", { opacity: 0, duration: 0.25, ease: "power2.in" }, 43.85);
+
+      /* 6: the blush hexagon opens into the lab */
+      tl.to("#h4", { opacity: 1, duration: 0.15, ease: "none" }, 43.95);
+      tl.to(poly(3), { fill: BLUSH, strokeWidth: 0, duration: 0.15, ease: "none" }, 43.95);
+      tl.to("#h4", { x: 540, y: 960, scale: 10.5, duration: 0.85, ease: "power3.inOut" }, 44.0);
+      tl.to("#brand", { color: NAVY, duration: 0.2, ease: "none" }, 44.25);
+      tl.to("#rule", { backgroundColor: NAVY, duration: 0.2, ease: "none" }, 44.25);
+      ft("#comb .cell", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.7, stagger: { each: 0.11, from: "end" }, ease: "power3.out" }, 45.0);
+      ft("#s6 .pill", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, ease: "power2.out" }, 44.85);
+      ft("#s6 h2", { opacity: 0, y: 90 }, { opacity: 1, y: 0, duration: 0.8, ease: "power4.out" }, 45.6);
+      ft("#who p", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.55, ease: "expo.out", stagger: 1.0 }, 48.0);
+      ft("#what", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, 51.6);
+      tl.to("#s6 .in, #comb", { opacity: 0, duration: 0.3, ease: "power2.in" }, 55.6);
+
+      /* 7: four ways, one result */
+      tl.to("#chrome", { opacity: 0, duration: 0.25, ease: "none" }, 55.6);
+      const listY = [520, 760, 1000, 1240];
+      [0, 1, 2].forEach((i) => { tl.set(H[i], { x: 200, y: listY[i], scale: 0.62, opacity: 1 }, 55.4); tl.set(poly(i), { fill: HOME[i], strokeWidth: 3 }, 55.4); });
+      tl.to("#h4", { x: 200, y: listY[3], scale: 0.62, duration: 0.9, ease: "power3.inOut" }, 55.75);
+      tl.to(".num", { opacity: 1, duration: 0.25, ease: "none" }, 56.45);
+      ft(".way", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.5, stagger: 0.13, ease: "power3.out" }, 56.5);
+      tl.to("#ways", { opacity: 0, duration: 0.25, ease: "power2.in" }, 57.75);
+      tl.to(".num", { opacity: 0, duration: 0.25, ease: "none" }, 57.75);
+      place(logo(540, 700, 0.62), 57.8, 0.8, "expo.inOut", 0.05);
+      H.forEach((h, i) => tl.to(poly(i), { strokeWidth: 0, duration: 0.3, ease: "none" }, 58.25));
+      ft("#cloud", { x: 540, y: 700, scale: 0.5, opacity: 0 }, { x: 540, y: 700, scale: 0.62, opacity: 1, duration: 0.8, ease: "power3.out" }, 58.25);
+      ft("#clar", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 58.45);
+      box("#clar", 58.85);
+      tl.to("#clar", { opacity: 0, y: -30, duration: 0.3, ease: "power2.in" }, 59.8);
+      ft("#wm", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 60.15);
+      ft("#tag", { opacity: 0 }, { opacity: 1, duration: 1.0, ease: "sine.out" }, 61.5);
+      ft("#url", { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "sine.out" }, 62.6);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

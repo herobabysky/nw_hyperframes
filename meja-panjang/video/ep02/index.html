@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Meja Panjang, episode 2: Sewa Satu Janji</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Cormorant Garamond"; font-weight: 500; src: url("assets/fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 500; src: url("assets/fonts/inter-latin-500-normal.woff2") format("woff2"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0908; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #0b0908; }
+      .shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .sub { position: absolute; left: 90px; right: 90px; bottom: 450px; z-index: 3; width: fit-content; margin-inline: auto; max-width: 860px; padding: 16px 28px; border-radius: 10px; background: rgba(11, 9, 8, 0.62); color: #fbf6ec; font: 500 46px/1.3 "Inter", sans-serif; text-align: center; text-wrap: balance; }
+      #end-bg { position: absolute; inset: 0; z-index: 4; background: #0b0908; }
+      #end-title { position: absolute; left: 0; right: 0; top: 830px; z-index: 5; text-align: center; color: #f3e9d6; font: 500 148px/1.1 "Cormorant Garamond", serif; }
+      #end-sub { position: absolute; left: 0; right: 0; top: 1020px; z-index: 5; text-align: center; color: #d9c9ac; font: 500 40px/1.3 "Inter", sans-serif; }
+      .note { position: absolute; left: 90px; right: 90px; top: 300px; z-index: 3; width: fit-content; margin-inline: auto; max-width: 860px; padding: 22px 34px; border-radius: 10px; background: rgba(251, 246, 236, 0.94); color: #2a211a; font: 500 44px/1.35 "Inter", sans-serif; text-align: center; text-wrap: balance; }
+      .note .en { display: block; margin-top: 8px; font-size: 34px; color: #5c4c3e; }
+      .plaque { position: absolute; left: 350px; top: 785px; width: 380px; height: 300px; z-index: 2; display: flex; align-items: center; justify-content: center; color: #3a2a1e; font: 500 66px/1.15 "Cormorant Garamond", serif; text-align: center; }
+      .ledger { position: absolute; left: 230px; top: 1170px; width: 620px; z-index: 3; display: grid; grid-template-columns: 1fr auto; gap: 14px 40px; padding: 28px 40px; border-radius: 10px; background: rgba(251, 246, 236, 0.94); color: #2a211a; font: 500 40px/1.25 "Inter", sans-serif; font-variant-numeric: tabular-nums; }
+      .ledger span:nth-child(even) { text-align: right; }
+      .ledger span:nth-child(n+5) { padding-top: 14px; border-top: 2px solid #b9a48a; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="81.6" data-width="1080" data-height="1920">
+      <video id="clip01" class="clip shot" src="assets/clips/clip01.mp4" playsinline data-has-audio="true" data-start="0" data-duration="8" data-track-index="0" data-volume="1"></video>
+      <video id="clip02" class="clip shot" src="assets/clips/clip02.mp4" playsinline data-has-audio="true" data-start="8" data-duration="10" data-track-index="0" data-volume="1"></video>
+      <video id="clip03" class="clip shot" src="assets/clips/clip03.mp4" playsinline data-has-audio="true" data-start="18" data-duration="6" data-track-index="0" data-volume="1"></video>
+      <video id="clip04" class="clip shot" src="assets/clips/clip04.mp4" playsinline data-has-audio="true" data-start="24" data-duration="5" data-track-index="0" data-volume="1"></video>
+      <video id="clip05" class="clip shot" src="assets/clips/clip05.mp4" playsinline data-has-audio="true" data-start="29" data-duration="6" data-track-index="0" data-volume="1"></video>
+      <video id="clip06" class="clip shot" src="assets/clips/clip06.mp4" playsinline data-has-audio="true" data-start="35" data-duration="7" data-track-index="0" data-volume="1"></video>
+      <video id="clip07" class="clip shot" src="assets/clips/clip07.mp4" playsinline data-has-audio="true" data-start="42" data-duration="6" data-track-index="0" data-volume="1"></video>
+      <video id="clip08" class="clip shot" src="assets/clips/clip08.mp4" playsinline data-has-audio="true" data-start="48" data-duration="6" data-track-index="0" data-volume="1"></video>
+      <video id="clip09" class="clip shot" src="assets/clips/clip09.mp4" playsinline data-has-audio="true" data-start="54" data-duration="6" data-track-index="0" data-volume="1"></video>
+      <video id="clip10" class="clip shot" src="assets/clips/clip10.mp4" playsinline data-has-audio="true" data-start="60" data-duration="6" data-track-index="0" data-volume="1"></video>
+      <video id="clip11" class="clip shot" src="assets/clips/clip11.mp4" playsinline data-has-audio="true" data-start="66" data-duration="5" data-track-index="0" data-volume="1"></video>
+      <video id="clip12" class="clip shot" src="assets/clips/clip12.mp4" playsinline data-has-audio="true" data-start="71" data-duration="7.4" data-track-index="0" data-volume="1"></video>
+      <p id="sub01" class="clip sub" data-start="13.70" data-duration="3.10" data-track-index="1">Come in, dear. Rain doesn't choose who it falls on.</p>
+      <p id="sub02" class="clip sub" data-start="19.70" data-duration="3.20" data-track-index="1">I'm looking for a workspace. How much is the rent?</p>
+      <p id="sub03" class="clip sub" data-start="25.70" data-duration="2.00" data-track-index="1">Depends. Are you a liar?</p>
+      <p id="sub04" class="clip sub" data-start="30.70" data-duration="3.20" data-track-index="1">She asks everyone. Don't worry.</p>
+      <p id="sub05" class="clip sub" data-start="36.40" data-duration="3.00" data-track-index="1">The money, we'll discuss later. This comes first.</p>
+      <p id="sub06" class="clip sub" data-start="42.40" data-duration="4.40" data-track-index="1">Tell the truth at this table, and we won't let you fall alone.</p>
+      <p id="sub07" class="clip sub" data-start="49.20" data-duration="2.10" data-track-index="1">Kak, this chair is yours.</p>
+      <p id="sub08" class="clip sub" data-start="55.10" data-duration="2.20" data-track-index="1">So, how are you, really?</p>
+      <p id="sub09" class="clip sub" data-start="61.90" data-duration="2.00" data-track-index="1">I'm okay, Mak Su.</p>
+      <div id="card01" class="clip note" data-start="0.20" data-duration="2.70" data-track-index="5">Permohonan anda tidak berjaya<span class="en">Your application was unsuccessful</span></div>
+      <div id="card02" class="clip plaque" data-start="42.40" data-duration="5.60" data-track-index="5">Cakap benar di meja ini.</div>
+      <div id="card03" class="clip note" data-start="75.00" data-duration="3.40" data-track-index="5">Ansuran rumah tertunggak: 1 bulan<span class="en">House instalment overdue: 1 month</span></div>
+      <div id="end-bg" class="clip" data-start="78.4" data-duration="3.20" data-track-index="2"></div>
+      <h1 id="end-title" class="clip" data-start="78.4" data-duration="3.20" data-track-index="3">Meja Panjang</h1>
+      <p id="end-sub" class="clip" data-start="78.4" data-duration="3.20" data-track-index="4">Episod 2: Sewa Satu Janji</p>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(["#end-title", "#end-sub"], { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, 79.00);
+      tl.fromTo("#card01", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.out" }, 0.2);
+      tl.fromTo("#card02", { scale: 1, skewY: 1.2 }, { scale: 1.47, skewY: 1.2, duration: 5.6, ease: "none", immediateRender: false }, 42.4);
+      tl.fromTo("#card02", { opacity: 0 }, { opacity: 1, duration: 1.2, ease: "power1.out" }, 42.4);
+      tl.fromTo("#card03", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.out" }, 75.0);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

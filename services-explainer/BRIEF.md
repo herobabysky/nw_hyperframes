@@ -6,7 +6,7 @@ message: "Four ways to work with Naizwork Solutions, one result: clarity"
 aspect: 9:16
 language: en
 audience: Malaysian SME owners, plus bookkeepers and junior accountants (Naiz Lab)
-length: 65s
+length: 69s
 ---
 
 ## Intent
@@ -20,6 +20,7 @@ business has four offers, so each hexagon is a service; at the end they sync int
 4. Naiz Lab (coming soon): digital products for bookkeepers, junior accountants, finance professionals.
 
 ## Constraints
-- No paid generation credits. Voice, motion, sound and render are all made locally.
+- Narration: ElevenLabs "Jessica" (owner's choice). Nothing else is paid for; motion, sound and render are made locally.
+- One type scale (104 / 56 / 42 / 36px) and one grid: 96px sides, 240px top and bottom, in every scene.
 - No third-party software named or credited on screen or in the voiceover.
 - No prices, no tax figures. No music bed. Ledger figures in the opening are illustrative.

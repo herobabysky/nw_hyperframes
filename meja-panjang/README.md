@@ -52,7 +52,7 @@ Ten vertical episodes, 13 minutes 6 seconds in total, 141 shots. Malaysian BM-En
 
 - **Who:** Honest about everyone's numbers except her own. Her lie is always the same two words: "Saya okay."
 - **Voice:** Low, measured, slightly tired. Speaks less when she is hurting.
-- **Look, copied word for word into every image prompt:** a 36-year-old Malay woman with a soft round face, full brows and rosy cheeks, wearing a cream hijab draped over the chest, a loose white button-up shirt, straight black trousers, white trainers and thin gold bangles
+- **Look, copied word for word into every image prompt:** a 36-year-old Malay woman with a soft round face, full brows and rosy cheeks, wearing a cream hijab draped over the chest, a loose white button-up shirt, straight black trousers, white trainers and thin gold bangles, no rings
 
 ### Mak Su Ros (58, kuih maker)
 

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Meja Panjang, episode 1: Satu Tandatangan</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Cormorant Garamond"; font-weight: 500; src: url("assets/fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 500; src: url("assets/fonts/inter-latin-500-normal.woff2") format("woff2"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0908; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #0b0908; }
+      .shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .sub { position: absolute; left: 90px; right: 90px; bottom: 450px; z-index: 3; display: flex; justify-content: center; }
+      .sub p { max-width: 860px; padding: 16px 28px; border-radius: 10px; background: rgba(11, 9, 8, 0.62); color: #fbf6ec; font: 500 46px/1.3 "Inter", sans-serif; text-align: center; text-wrap: balance; }
+      #end { position: absolute; inset: 0; z-index: 4; }
+      #end-bg { position: absolute; inset: 0; background: #0b0908; }
+      #end-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; color: #f3e9d6; }
+      #end-title { font: 500 148px/1 "Cormorant Garamond", serif; }
+      #end-sub { font: 500 40px/1.3 "Inter", sans-serif; color: #d9c9ac; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="68" data-width="1080" data-height="1920">
+      <video id="clip01" class="clip shot" src="assets/clips/clip01.mp4" playsinline data-has-audio="true" data-start="0" data-duration="8" data-track-index="0" data-volume="1"></video>
+      <video id="clip02" class="clip shot" src="assets/clips/clip02.mp4" playsinline data-has-audio="true" data-start="8" data-duration="10" data-track-index="0" data-volume="1"></video>
+      <video id="clip03" class="clip shot" src="assets/clips/clip03.mp4" playsinline data-has-audio="true" data-start="18" data-duration="10" data-track-index="0" data-volume="1"></video>
+      <video id="clip04" class="clip shot" src="assets/clips/clip04.mp4" playsinline data-has-audio="true" data-start="28" data-duration="6" data-track-index="0" data-volume="1"></video>
+      <video id="clip05" class="clip shot" src="assets/clips/clip05.mp4" playsinline data-has-audio="true" data-start="34" data-duration="5" data-track-index="0" data-volume="1"></video>
+      <video id="clip06" class="clip shot" src="assets/clips/clip06.mp4" playsinline data-has-audio="true" data-start="39" data-duration="6" data-track-index="0" data-volume="1"></video>
+      <video id="clip07" class="clip shot" src="assets/clips/clip07.mp4" playsinline data-has-audio="true" data-start="45" data-duration="6" data-track-index="0" data-volume="1"></video>
+      <video id="clip08" class="clip shot" src="assets/clips/clip08.mp4" playsinline data-has-audio="true" data-start="51" data-duration="5" data-track-index="0" data-volume="1"></video>
+      <video id="clip09" class="clip shot" src="assets/clips/clip09.mp4" playsinline data-has-audio="true" data-start="56" data-duration="6" data-track-index="0" data-volume="1"></video>
+      <video id="clip10" class="clip shot" src="assets/clips/clip10.mp4" playsinline data-has-audio="true" data-start="62" data-duration="6" data-track-index="0" data-volume="1"></video>
+      <div id="end" class="clip" data-start="65.6" data-duration="2.40" data-track-index="2">
+        <div id="end-bg"></div>
+        <div id="end-text">
+          <div id="end-title">Meja Panjang</div>
+          <div id="end-sub">Episod 1: Satu Tandatangan</div>
+        </div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#end-bg", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.inOut" }, 65.6);
+      tl.fromTo("#end-text", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, 66.0);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

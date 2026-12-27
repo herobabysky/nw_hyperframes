@@ -52,7 +52,7 @@ Ten vertical episodes, 13 minutes 6 seconds in total, 141 shots. Malaysian BM-En
 
 - **Who:** Honest about everyone's numbers except her own. Her lie is always the same two words: "Saya okay."
 - **Voice:** Low, measured, slightly tired. Speaks less when she is hurting.
-- **Look, copied word for word into every image prompt:** a 36-year-old Malay woman with calm almond eyes and a straight posture, wearing a smooth cream satin hijab, an ivory long-sleeved blouse and tailored taupe wide-leg trousers
+- **Look, copied word for word into every image prompt:** a 36-year-old Malay woman with a soft round face, full brows and rosy cheeks, wearing a cream hijab draped over the chest, a loose white button-up shirt, straight black trousers, white trainers and thin gold bangles
 
 ### Mak Su Ros (58, kuih maker)
 
@@ -82,13 +82,13 @@ Ten vertical episodes, 13 minutes 6 seconds in total, 141 shots. Malaysian BM-En
 
 - **Who:** Hana's colleague. She signs in Hana's place because she is frightened, not because she is bad.
 - **Voice:** Quiet, careful, close to a whisper by the end.
-- **Look, copied word for word into every image prompt:** a 33-year-old Malay woman with a slim anxious face, wearing a muted grey-blue hijab and a dark navy blazer over a white blouse
+- **Look, copied word for word into every image prompt:** a 33-year-old woman with wavy dark brown hair, a soft fringe and grey-green eyes, wearing a light blue button-up shirt, a dark brown jumper tied over her shoulders and pleated dark brown trousers
 
-### Encik Zul (52, managing director)
+### Encik Zul (45, managing director)
 
 - **Who:** Never raises his voice. That is what makes him hard to refuse.
 - **Voice:** Smooth, patient.
-- **Look, copied word for word into every image prompt:** a 52-year-old Malay man with greying temples and a trimmed beard, wearing a dark tailored suit
+- **Look, copied word for word into every image prompt:** a 45-year-old man with swept-back brown hair and a short beard, wearing a charcoal suit over an open-collared white shirt
 
 ### Encik Kamal (60, factory owner)
 

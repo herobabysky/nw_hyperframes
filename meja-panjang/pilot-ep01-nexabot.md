@@ -1,6 +1,6 @@
 # Pilot: episode 1 for Nexabot (Muse)
 
-10 clips, 68 seconds, using the 7 reference images in `references/`. On Nexabot, Muse is called **NexaVids 2.0** (Premium Generator). It takes 4 to 30 seconds and up to 20 reference images. These clips stay at 10 seconds or less so that one bad shot costs only a short retake.
+10 clips, 68 seconds, using the 8 reference images in `references/`. On Nexabot, Muse is called **NexaVids 2.0** (Premium Generator). It takes 4 to 30 seconds and up to 20 reference images. These clips stay at 10 seconds or less so that one bad shot costs only a short retake.
 
 ## 1. The approved cast
 
@@ -10,6 +10,7 @@ Reuse these same files in every clip. Each person has a face image and a full-ou
 - **Sara:** `sara-face.jpg`, `sara-outfit.jpg`
 - **Encik Zul:** `encik-zul-face.jpg`, `encik-zul-outfit.jpg`
 - **Boardroom:** `boardroom.jpg`
+- **Hana's box:** `box.jpg`
 
 ## 2. Test two clips before the rest
 
@@ -68,7 +69,7 @@ Vertical 9:16, 6 seconds. Contemporary Malaysian drama, cinematic, old-money min
 **Attach in this order:** 1. hana-face.jpg, 2. hana-outfit.jpg
 
 ```text
-Vertical 9:16, 5 seconds. Contemporary Malaysian drama, cinematic, old-money minimalist palette of cream, warm ivory and dark walnut, soft directional light, 35mm film grain, shallow depth of field, modest elegant wardrobe, natural restrained acting. Hana is the woman in @Image1 (face) and @Image2 (full outfit): a 36-year-old Malay woman with a soft round face, full brows and rosy cheeks, wearing a cream hijab draped over the chest, a loose white button-up shirt, straight black trousers, white trainers and thin gold bangles, no rings. Keep exactly that face, hair or hijab, and clothes. Her voice is always the same: low, warm and measured, a Malaysian Malay speaker in her thirties. Use the people images only for identity and clothing, never their plain studio background. Open on (0-5s): Hana walking alone down a long glass office corridor, lifting her staff lanyard over her head. Camera: Tracking backwards ahead of her. Nobody speaks. Sound: Soft footsteps on stone. Dialogue in natural Malaysian Malay with Malaysian English. No music. No subtitles, captions or readable text on screen.
+Vertical 9:16, 5 seconds. Contemporary Malaysian drama, cinematic, old-money minimalist palette of cream, warm ivory and dark walnut, soft directional light, 35mm film grain, shallow depth of field, modest elegant wardrobe, natural restrained acting. Hana is the woman in @Image1 (face) and @Image2 (full outfit): a 36-year-old Malay woman with a soft round face, full brows and rosy cheeks, wearing a cream hijab draped over the chest, a loose white button-up shirt, straight black trousers, white trainers and thin gold bangles, no rings. Keep exactly that face, hair or hijab, and clothes. Her voice is always the same: low, warm and measured, a Malaysian Malay speaker in her thirties. Use the people images only for identity and clothing, never their plain studio background. She takes the lanyard OFF. She never puts it on. Open on (0-5s): Hana walking alone down a long glass office corridor with her staff pass already hanging around her neck; she lifts the lanyard up and off over her head, then carries it in her hand, her neck bare of it. Camera: Tracking backwards ahead of her. Nobody speaks. Sound: Soft footsteps on stone. Dialogue in natural Malaysian Malay with Malaysian English. No music. No subtitles, captions or readable text on screen.
 ```
 
 - Subtitle to add in the edit: none
@@ -98,10 +99,10 @@ Vertical 9:16, 6 seconds. Contemporary Malaysian drama, cinematic, old-money min
 
 ### Clip 8: 5 seconds (shot 11)
 
-**Attach in this order:** 1. hana-face.jpg, 2. hana-outfit.jpg
+**Attach in this order:** 1. hana-face.jpg, 2. hana-outfit.jpg, 3. box.jpg
 
 ```text
-Vertical 9:16, 5 seconds. Contemporary Malaysian drama, cinematic, old-money minimalist palette of cream, warm ivory and dark walnut, soft directional light, 35mm film grain, shallow depth of field, modest elegant wardrobe, natural restrained acting. Hana is the woman in @Image1 (face) and @Image2 (full outfit): a 36-year-old Malay woman with a soft round face, full brows and rosy cheeks, wearing a cream hijab draped over the chest, a loose white button-up shirt, straight black trousers, white trainers and thin gold bangles, no rings. Keep exactly that face, hair or hijab, and clothes. Her voice is always the same: low, warm and measured, a Malaysian Malay speaker in her thirties. Use the people images only for identity and clothing, never their plain studio background. Open on (0-5s): Hana inside a mirrored lift holding the box, doors half closed, her composure finally slipping. Camera: Doors close across the frame. Nobody speaks. Sound: Lift chime, then a held breath. Dialogue in natural Malaysian Malay with Malaysian English. No music. No subtitles, captions or readable text on screen.
+Vertical 9:16, 5 seconds. Contemporary Malaysian drama, cinematic, old-money minimalist palette of cream, warm ivory and dark walnut, soft directional light, 35mm film grain, shallow depth of field, modest elegant wardrobe, natural restrained acting. Hana is the woman in @Image1 (face) and @Image2 (full outfit): a 36-year-old Malay woman with a soft round face, full brows and rosy cheeks, wearing a cream hijab draped over the chest, a loose white button-up shirt, straight black trousers, white trainers and thin gold bangles, no rings. Keep exactly that face, hair or hijab, and clothes. Her voice is always the same: low, warm and measured, a Malaysian Malay speaker in her thirties. Use the people images only for identity and clothing, never their plain studio background. The box is the plain brown cardboard box in @Image3, seen in her arms: same size and colour. Open on (0-5s): Hana inside a mirrored lift holding the same brown cardboard box, doors half closed, her composure finally slipping. Camera: Doors close across the frame. Nobody speaks. Sound: Lift chime, then a held breath. Dialogue in natural Malaysian Malay with Malaysian English. No music. No subtitles, captions or readable text on screen.
 ```
 
 - Subtitle to add in the edit: none

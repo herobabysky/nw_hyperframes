@@ -120,7 +120,7 @@ Ten vertical episodes, 13 minutes 6 seconds in total, 141 shots. Malaysian BM-En
 2. Make each shot's still, compare the face with the portrait, then animate it.
 3. Record or generate voices, keeping one voice per character for all ten episodes.
 4. Assemble in HyperFrames at 1080 × 1920 with subtitles and on-screen text.
-5. Pilot episode 1 before spending credits on the other nine.
+5. Pilot episode 1 before making the other nine. [pilot-ep01-nexabot.md](pilot-ep01-nexabot.md) has it regrouped into 4 to 10 second clips for Muse.
 
 For shots with four or more people, expect several tries. If faces drift, cut to hands or single close-ups.
 

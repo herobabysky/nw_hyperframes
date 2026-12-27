@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Meja Panjang, episode 1: Satu Tandatangan</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Cormorant Garamond"; font-weight: 500; src: url("assets/fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 500; src: url("assets/fonts/inter-latin-500-normal.woff2") format("woff2"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0908; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #0b0908; }
+      .shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .sub { position: absolute; left: 90px; right: 90px; bottom: 450px; z-index: 3; width: fit-content; margin-inline: auto; max-width: 860px; padding: 16px 28px; border-radius: 10px; background: rgba(11, 9, 8, 0.62); color: #fbf6ec; font: 500 46px/1.3 "Inter", sans-serif; text-align: center; text-wrap: balance; }
+      #end-bg { position: absolute; inset: 0; z-index: 4; background: #0b0908; }
+      #end-title { position: absolute; left: 0; right: 0; top: 830px; z-index: 5; text-align: center; color: #f3e9d6; font: 500 148px/1.1 "Cormorant Garamond", serif; }
+      #end-sub { position: absolute; left: 0; right: 0; top: 1020px; z-index: 5; text-align: center; color: #d9c9ac; font: 500 40px/1.3 "Inter", sans-serif; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="70" data-width="1080" data-height="1920">
+      <video id="clip01" class="clip shot" src="assets/clips/clip01.mp4" playsinline data-has-audio="true" data-start="0" data-duration="8" data-track-index="0" data-volume="1"></video>
+      <video id="clip02" class="clip shot" src="assets/clips/clip02.mp4" playsinline data-has-audio="true" data-start="8" data-duration="10" data-track-index="0" data-volume="1"></video>
+      <video id="clip03" class="clip shot" src="assets/clips/clip03.mp4" playsinline data-has-audio="true" data-start="18" data-duration="10" data-track-index="0" data-volume="1"></video>
+      <video id="clip04" class="clip shot" src="assets/clips/clip04.mp4" playsinline data-has-audio="true" data-start="28" data-duration="6" data-track-index="0" data-volume="1"></video>
+      <video id="clip05" class="clip shot" src="assets/clips/clip05.mp4" playsinline data-has-audio="true" data-start="34" data-duration="5" data-track-index="0" data-volume="1"></video>
+      <video id="clip06" class="clip shot" src="assets/clips/clip06.mp4" playsinline data-has-audio="true" data-start="39" data-duration="6" data-track-index="0" data-volume="1"></video>
+      <video id="clip07" class="clip shot" src="assets/clips/clip07.mp4" playsinline data-has-audio="true" data-start="45" data-duration="6" data-track-index="0" data-volume="1"></video>
+      <video id="clip08" class="clip shot" src="assets/clips/clip08.mp4" playsinline data-has-audio="true" data-start="51" data-duration="5" data-track-index="0" data-volume="1"></video>
+      <video id="clip09" class="clip shot" src="assets/clips/clip09.mp4" playsinline data-has-audio="true" data-start="56" data-duration="6" data-track-index="0" data-volume="1"></video>
+      <video id="clip10" class="clip shot" src="assets/clips/clip10.mp4" playsinline data-has-audio="true" data-start="62" data-duration="4.85" data-track-index="0" data-volume="1"></video>
+      <p id="sub01" class="clip sub" data-start="0.65" data-duration="2.19" data-track-index="1">Sign, or clear your desk.</p>
+      <p id="sub02" class="clip sub" data-start="3.80" data-duration="3.59" data-track-index="1">These goods went out in January. Why are they December sales?</p>
+      <p id="sub03" class="clip sub" data-start="9.12" data-duration="3.00" data-track-index="1">It's only six million, Hana. Every company does it.</p>
+      <p id="sub04" class="clip sub" data-start="13.12" data-duration="3.58" data-track-index="1">This is a statutory declaration. My name, not the company's.</p>
+      <p id="sub05" class="clip sub" data-start="22.62" data-duration="4.18" data-track-index="1">Twelve years here. Don't throw it away over one signature.</p>
+      <p id="sub06" class="clip sub" data-start="31.30" data-duration="2.06" data-track-index="1">Those twelve years are exactly why.</p>
+      <p id="sub07" class="clip sub" data-start="46.10" data-duration="2.50" data-track-index="1">How will you pay for your house?</p>
+      <p id="sub08" class="clip sub" data-start="48.70" data-duration="1.30" data-track-index="1">I'm okay.</p>
+      <p id="sub09" class="clip sub" data-start="57.60" data-duration="3.50" data-track-index="1">Sara. You've always wanted this role, haven't you?</p>
+      <div id="end-bg" class="clip" data-start="66.8" data-duration="3.20" data-track-index="2"></div>
+      <h1 id="end-title" class="clip" data-start="66.8" data-duration="3.20" data-track-index="3">Meja Panjang</h1>
+      <p id="end-sub" class="clip" data-start="66.8" data-duration="3.20" data-track-index="4">Episod 1: Satu Tandatangan</p>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(["#end-title", "#end-sub"], { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, 67.5);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

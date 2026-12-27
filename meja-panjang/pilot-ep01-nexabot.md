@@ -1,6 +1,6 @@
 # Pilot: episode 1 for Nexabot (Muse)
 
-10 clips, 68 seconds, plus 4 reference images. Each clip is 4 to 10 seconds because Muse Video 2 needs at least 4 and Nexabot advertises up to 10.
+10 clips, 68 seconds, plus 4 reference images. On Nexabot, Muse is called **NexaVids 2.0** (Premium Generator). It takes 4 to 30 seconds and up to 20 reference images. These clips stay at 10 seconds or less so that one bad shot costs only a short retake.
 
 ## 1. Make the reference images first
 
@@ -34,7 +34,7 @@ Vertical 9:16 empty high-floor corporate boardroom at dusk, one long dark walnut
 
 Make **clip 1** and **clip 7** first. They show whether Hana's face, the Malay pronunciation and the lip-sync hold up.
 
-If the bot accepts only one image, attach the first one listed and delete the other `@Image` sentences.
+The Muse Unlimited pass lasts 24 hours from purchase, with a 2-minute wait after each finished video. Have the four reference images and prompts ready before the clock starts. Make the reference images in the same Premium Generator, which also covers images.
 
 ## 3. The clips
 

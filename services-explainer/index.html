@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Naizwork Solutions: what we do</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Albert Sans"; font-weight: 400; src: url("assets/fonts/albert-sans-latin-400-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Albert Sans"; font-weight: 500; src: url("assets/fonts/albert-sans-latin-500-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Albert Sans"; font-weight: 600; src: url("assets/fonts/albert-sans-latin-600-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Albert Sans"; font-weight: 700; src: url("assets/fonts/albert-sans-latin-700-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Playfair Display"; font-weight: 500; font-style: italic; src: url("assets/fonts/playfair-display-latin-500-italic.woff2") format("woff2"); }
+
+      :root { --navy: #132234; --paper: #fbfaf8; --blush: #ffd1d1; --mist: #a9b4c4; --line: #3b4b60; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--navy); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--navy); color: var(--paper); font-family: "Albert Sans", sans-serif; }
+      .layer { position: absolute; inset: 0; }
+      .scene { position: absolute; inset: 0; }
+      /* One type scale for the whole film: headline, item, body, label. */
+      :root { --t-head: 104px; --t-item: 56px; --t-body: 42px; --t-label: 36px; }
+      /* One grid: 96px sides, 240px top and bottom. Service scenes share the same rows:
+         pill 376, headline 472, sub 733, body 845 to 1680. */
+      .in { position: absolute; inset: 0; }
+      .in > .pill { position: absolute; left: 96px; top: 368px; }
+      .in > h2 { position: absolute; left: 96px; top: 466px; white-space: nowrap; }
+      .in > .sub { position: absolute; left: 96px; top: 730px; font-size: var(--t-body); line-height: 1.2; }
+      .body { position: absolute; left: 96px; width: 888px; top: 845px; height: 835px; }
+      .it { font-family: "Playfair Display", serif; font-style: italic; font-weight: 500; }
+      h1, h2 { font-size: var(--t-head); font-weight: 600; letter-spacing: -0.03em; line-height: 1.12; }
+      .ln { display: block; }
+      .hl { display: inline-block; position: relative; padding: 0 22px 8px; }
+      .hl i { position: absolute; inset: 12px 0 0; border-radius: 16px; background: var(--blush); transform-origin: 0 50%; }
+      .hl b { position: relative; font-weight: inherit; }
+      .pill { display: inline-block; border: 2px solid currentColor; border-radius: 99px; padding: 10px 30px 13px; font-size: var(--t-label); font-weight: 500; line-height: 1.2; }
+
+      /* chrome */
+      #brand { position: absolute; left: 96px; top: 240px; font-size: var(--t-label); line-height: 1.2; font-weight: 600; }
+      #rule { position: absolute; left: 96px; top: 316px; width: 888px; height: 2px; background: currentColor; opacity: 0.45; transform-origin: 0 50%; }
+
+      /* 1 ledger */
+      #s1 h1 { position: absolute; left: 96px; top: 226px; white-space: nowrap; }
+      #s1 #lost { top: 506px; }
+      #ledger { position: absolute; left: 96px; right: 96px; top: 816px; }
+      .row { display: flex; align-items: center; height: 108px; font-size: var(--t-body); color: var(--mist); border-bottom: 2px solid var(--line); font-variant-numeric: tabular-nums; }
+      .row span:first-child { flex: 1; }
+      .row svg { width: 42px; height: 42px; margin-left: 36px; }
+
+      /* 2 intro */
+      #s2 h1 { position: absolute; left: 96px; top: 1217px; white-space: nowrap; }
+
+      /* 3 vcfo, and the same rows in 6 */
+      .duty { display: flex; align-items: center; justify-content: space-between; height: 208px; border-top: 2px solid var(--line); }
+      .duty p { font-size: var(--t-item); font-weight: 600; letter-spacing: -0.02em; }
+      .duty svg { width: 400px; height: 116px; overflow: visible; }
+
+      /* 4 migration */
+      #card { position: absolute; left: 96px; top: 845px; width: 888px; height: 832px; border-radius: 28px; background: var(--paper); }
+      .slip { position: absolute; left: 96px; width: 888px; height: 208px; border-radius: 28px; background: var(--paper); color: var(--navy); display: flex; align-items: center; padding: 0 48px; }
+      .slip .clean { font-size: var(--t-item); font-weight: 600; letter-spacing: -0.02em; flex: 1; white-space: nowrap; }
+      .slip .mess { position: absolute; left: 48px; top: 67px; width: 700px; height: 74px; }
+      .slip .mess i { position: absolute; height: 24px; border-radius: 12px; background: #b9c0ca; }
+      .slip svg { width: 60px; height: 60px; }
+      .slip .rl { position: absolute; left: 48px; right: 48px; bottom: 0; height: 2px; background: #d9dce1; }
+      .slip .wash { position: absolute; inset: 0; border-radius: 0 0 28px 28px; background: var(--blush); }
+      .slip > .clean, .slip > svg { position: relative; }
+
+      /* 5 call */
+      .q { position: absolute; font-size: var(--t-item); line-height: 1.2; height: 215px; width: 740px; padding: 0 60px 8px; display: flex; align-items: center; border-radius: 48px; white-space: nowrap; }
+      .q .dots { position: absolute; left: 60px; top: 96px; display: flex; gap: 20px; }
+      .q .dots i { width: 22px; height: 22px; border-radius: 50%; background: currentColor; }
+      #q1 { left: 96px; top: 845px; background: #24374f; border-bottom-left-radius: 8px; transform-origin: 0 100%; }
+      #q2 { right: 96px; top: 1155px; background: var(--paper); color: var(--navy); border-bottom-right-radius: 8px; transform-origin: 100% 100%; }
+      #q3 { left: 96px; top: 1465px; background: var(--blush); color: var(--navy); border-bottom-left-radius: 8px; transform-origin: 0 100%; }
+
+      /* 6 lab */
+      #s6 { color: var(--navy); }
+      #s6 .duty { height: 172px; border-color: rgba(19, 34, 52, 0.35); }
+      #s6 .duty svg { width: 232px; height: 116px; }
+      #panel { position: absolute; left: 0; top: 540px; width: 888px; height: 295px; border-radius: 28px; background: var(--navy); overflow: hidden; }
+      #comb { position: absolute; inset: 0; width: 888px; height: 295px; }
+      #what { position: absolute; left: 48px; top: 0; height: 100%; width: 800px; display: flex; align-items: center; font-size: var(--t-item); font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; color: var(--paper); }
+
+      /* 7 close */
+      .way { position: absolute; left: 408px; height: 180px; display: flex; flex-direction: column; justify-content: center; white-space: nowrap; }
+      .way b { font-size: var(--t-item); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+      .way span { font-size: var(--t-body); color: var(--mist); margin-top: 8px; letter-spacing: -0.01em; }
+      .mid { position: absolute; left: 60px; width: 960px; text-align: center; }
+      #clar { top: 1080px; } #wm { top: 1066px; }
+      #tag { top: 1210px; font-size: var(--t-item); color: var(--blush); }
+      #url { top: 1376px; font-size: var(--t-body); font-weight: 500; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="69.2" data-width="1080" data-height="1920">
+      <svg id="hexes" class="layer" viewBox="0 0 1080 1920" width="1080" height="1920" aria-hidden="true">
+        <g id="cloud" data-layout-allow-overflow>
+          <g fill="#fcfcfc">
+            <circle cx="-474" cy="178.500" r="200" /><circle cx="-262" cy="-77" r="168" />
+            <circle cx="140" cy="-111" r="268" /><circle cx="467" cy="170.500" r="208" />
+            <rect x="-474" y="60" width="941" height="318.500" /><rect x="-300" y="-80" width="560" height="200" />
+          </g>
+        </g>
+        <g id="h1" class="hx"><polygon points="-73.500,-133 73.500,-133 146.500,0 73.500,133 -73.500,133 -146.500,0" fill="#35466a" stroke="#fbfaf8" stroke-width="3" /><text class="num" text-anchor="middle" y="38">1</text></g>
+        <g id="h2" class="hx"><polygon points="-73.500,-133 73.500,-133 146.500,0 73.500,133 -73.500,133 -146.500,0" fill="#48525e" fill-opacity="0.96" stroke="#fbfaf8" stroke-width="3" /><text class="num" text-anchor="middle" y="38">2</text></g>
+        <g id="h3" class="hx"><polygon points="-73.500,-133 73.500,-133 146.500,0 73.500,133 -73.500,133 -146.500,0" fill="#60656f" fill-opacity="0.96" stroke="#fbfaf8" stroke-width="3" /><text class="num" text-anchor="middle" y="38">3</text></g>
+        <g id="h4" class="hx"><polygon points="-73.500,-133 73.500,-133 146.500,0 73.500,133 -73.500,133 -146.500,0" fill="#ffd1d1" stroke="#fbfaf8" stroke-width="3" /><text class="num" text-anchor="middle" y="38" style="fill: #132234">4</text></g>
+      </svg>
+      <style>.num { font-family: "Playfair Display", serif; font-style: italic; font-weight: 500; font-size: 118px; fill: #fbfaf8; }</style>
+
+      <div id="s1" class="scene clip" data-start="0" data-duration="5.35" data-track-index="1">
+        <div class="in">
+          <h1><span class="ln a">Your books can</span><span class="ln a">be up to date.</span></h1>
+          <h1 id="lost"><span class="ln b">And you can still</span><span class="ln b">feel <span class="hl"><i></i><b>lost</b></span> in them.</span></h1>
+          <div id="ledger" data-layout-allow-overlap data-layout-allow-overflow></div>
+        </div>
+      </div>
+
+      <div id="s2" class="scene clip" data-start="5.35" data-duration="4.95" data-track-index="1">
+        <div class="in">
+          <h1 id="s2a"><span class="ln">Naizwork</span><span class="ln">Solutions</span></h1>
+          <h1 id="s2b"><span class="ln">Here’s exactly</span><span class="ln"><span class="hl"><i></i><b>what we do.</b></span></span></h1>
+        </div>
+      </div>
+
+      <div id="s3" class="scene clip" data-start="10.3" data-duration="14.85" data-track-index="1">
+        <div class="in">
+          <span class="pill">The core</span>
+          <h2><span class="ln">Strategic</span><span class="ln"><span class="hl"><i></i><b>VCFO</b></span> Retainer</span></h2>
+          <p class="sub">Your full accounting function.</p>
+          <div class="body">
+            <div class="duty" id="d1"><p>Reconcile</p><svg viewBox="0 0 380 110"><g class="top" fill="#a9b4c4"><rect x="0" y="8" width="86" height="38" rx="8"/><rect x="98" y="8" width="130" height="38" rx="8"/><rect x="240" y="8" width="60" height="38" rx="8"/><rect x="312" y="8" width="68" height="38" rx="8"/></g><g class="bot" fill="#ffd1d1"><rect x="0" y="62" width="86" height="38" rx="8"/><rect x="98" y="62" width="130" height="38" rx="8"/><rect x="240" y="62" width="60" height="38" rx="8"/><rect x="312" y="62" width="68" height="38" rx="8"/></g></svg></div>
+            <div class="duty" id="d2"><p>Monitor</p><svg viewBox="0 0 380 110"><path class="draw" d="M4 86 L62 62 L118 74 L176 40 L236 54 L300 22 L364 30" pathLength="1" fill="none" stroke="#fbfaf8" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1 1"/><circle class="dot" cx="364" cy="30" r="13" fill="#ffd1d1"/></svg></div>
+            <div class="duty" id="d3"><p>Report</p><svg viewBox="0 0 380 110" fill="#a9b4c4"><rect class="bar" x="0" y="60" width="50" height="46" rx="8"/><rect class="bar" x="66" y="44" width="50" height="62" rx="8"/><rect class="bar" x="132" y="52" width="50" height="54" rx="8"/><rect class="bar" x="198" y="30" width="50" height="76" rx="8"/><rect class="bar" x="264" y="36" width="50" height="70" rx="8"/><rect class="bar" x="330" y="8" width="50" height="98" rx="8" fill="#ffd1d1"/></svg></div>
+            <div class="duty" id="d4"><p>Flag it early</p><svg viewBox="0 0 380 110"><path class="draw" d="M4 40 C70 22 130 30 206 34" pathLength="1" fill="none" stroke="#fbfaf8" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 1"/><path class="risk" d="M206 34 C270 38 310 60 376 104" fill="none" stroke="#a9b4c4" stroke-width="5" stroke-linecap="round" stroke-dasharray="4 16"/><circle class="ring" cx="206" cy="34" r="30" fill="none" stroke="#ffd1d1" stroke-width="4"/><circle class="dot" cx="206" cy="34" r="15" fill="#ffd1d1"/></svg></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="s4" class="scene clip" data-start="25.15" data-duration="12.9" data-track-index="1">
+        <div class="in">
+          <span class="pill">The switch</span>
+          <h2><span class="ln">Cloud accounting</span><span class="ln">setup &amp; <span class="hl"><i></i><b>migration</b></span></span></h2>
+          <p class="sub" id="st1">Before: scattered.</p><p class="sub" id="st2">After: done right.</p>
+          <div id="card"></div>
+          <div class="slip" style="top: 845px"><div class="mess"><i style="left:0px;top:0px;width:420px"></i><i style="left:0px;top:48px;width:260px"></i></div><span class="rl"></span><span class="clean">Opening balances match</span><svg viewBox="0 0 60 60"><path class="ck" d="M12 32 L26 45 L49 17" /></svg></div>
+          <div class="slip" style="top: 1053px"><div class="mess"><i style="left:0px;top:0px;width:300px"></i><i style="left:340px;top:0px;width:220px"></i><i style="left:0px;top:48px;width:480px"></i></div><span class="rl"></span><span class="clean">Every account reconciles</span><svg viewBox="0 0 60 60"><path class="ck" d="M12 32 L26 45 L49 17" /></svg></div>
+          <div class="slip" style="top: 1261px"><div class="mess"><i style="left:0px;top:0px;width:560px"></i><i style="left:0px;top:48px;width:180px"></i></div><span class="rl"></span><span class="clean">Month-end is written down</span><svg viewBox="0 0 60 60"><path class="ck" d="M12 32 L26 45 L49 17" /></svg></div>
+          <div class="slip" style="top: 1469px"><div class="mess"><i style="left:0px;top:0px;width:240px"></i><i style="left:0px;top:48px;width:520px"></i></div><span class="wash"></span><span class="clean">It runs without you</span><svg viewBox="0 0 60 60"><path class="ck" d="M12 32 L26 45 L49 17" /></svg></div>
+        </div>
+      </div>
+      <style>.ck { fill: none; stroke: #132234; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 60 60; }</style>
+
+      <div id="s5" class="scene clip" data-start="38.05" data-duration="9.05" data-track-index="1">
+        <div class="in">
+          <span class="pill">The conversation</span>
+          <h2><span class="ln">The Q+A</span><span class="ln"><span class="hl"><i></i><b>Call</b></span></span></h2>
+          <p class="sub">One focused conversation.</p>
+          <p class="q it" id="q1"><span class="t">Is my bookkeeping right?</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></p>
+          <p class="q it" id="q2"><span class="t">Am I ready for tax?</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></p>
+          <p class="q it" id="q3"><span class="t">How do I pay myself?</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></p>
+        </div>
+      </div>
+
+      <div id="s6" class="scene clip" data-start="47.1" data-duration="12" data-track-index="1">
+        <div class="in">
+          <span class="pill">Coming soon</span>
+          <h2><span class="ln">Naiz</span><span class="ln">Lab</span></h2>
+          <p class="sub">Digital products for:</p>
+          <div class="body">
+            <div class="duty" id="w1"><p>Bookkeepers</p><svg viewBox="0 0 260 130"><polygon class="cell" transform="translate(212 65)" points="-23,-42 23,-42 46,0 23,42 -23,42 -46,0" fill="#132234" stroke="#132234" stroke-width="4"/></svg></div>
+            <div class="duty" id="w2"><p>Junior accountants</p><svg viewBox="0 0 260 130"><polygon class="cell" transform="translate(212 44)" points="-23,-42 23,-42 46,0 23,42 -23,42 -46,0" fill="#132234" stroke="#132234" stroke-width="4"/><polygon class="cell" transform="translate(138 86)" points="-23,-42 23,-42 46,0 23,42 -23,42 -46,0" fill="none" stroke="#132234" stroke-width="4"/></svg></div>
+            <div class="duty" id="w3"><p>Finance professionals</p><svg viewBox="0 0 260 130"><polygon class="cell" transform="translate(212 44)" points="-23,-42 23,-42 46,0 23,42 -23,42 -46,0" fill="#132234" stroke="#132234" stroke-width="4"/><polygon class="cell" transform="translate(138 86)" points="-23,-42 23,-42 46,0 23,42 -23,42 -46,0" fill="none" stroke="#132234" stroke-width="4"/><polygon class="cell" transform="translate(64 44)" points="-23,-42 23,-42 46,0 23,42 -23,42 -46,0" fill="none" stroke="#132234" stroke-width="4"/></svg></div>
+            <div id="panel"><svg id="comb" data-layout-allow-overflow viewBox="0 0 888 295" aria-hidden="true"></svg><p id="what">Build an AI-powered practice, without starting from scratch.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="s7" class="scene clip" data-start="59.1" data-duration="10.1" data-track-index="1">
+        <div class="layer" id="ways">
+          <div class="way" style="top: 345px"><b>VCFO Retainer</b><span>Your full accounting function</span></div>
+          <div class="way" style="top: 695px"><b>Setup &amp; Migration</b><span>A guided move to the cloud</span></div>
+          <div class="way" style="top: 1045px"><b>Q+A Call</b><span>One focused conversation</span></div>
+          <div class="way" style="top: 1395px"><b>Naiz Lab</b><span>Coming soon</span></div>
+        </div>
+        <h1 class="mid" id="clar"><span class="ln">One result:</span><span class="ln"><span class="hl"><i></i><b>clarity.</b></span></span></h1>
+        <h1 class="mid" id="wm">Naizwork Solutions</h1>
+        <p class="mid it" id="tag">Grace in the Sync</p>
+        <p class="mid" id="url">www.naizwork.com</p>
+      </div>
+
+      <div id="chrome" class="layer"><p id="brand">Naizwork Solutions</p><div id="rule"></div></div>
+
+      <audio id="vo" src="assets/audio/narration.mp3" data-start="0" data-duration="69.2" data-track-index="8" data-volume="1"></audio>
+      <audio id="fx" src="assets/audio/transitions.mp3" data-start="0" data-duration="69.2" data-track-index="9" data-volume="0.5"></audio>
+    </div>
+
+    <script>
+      const $ = (s) => gsap.utils.toArray(s);
+      const NAVY = "#132234", PAPER = "#fbfaf8", BLUSH = "#ffd1d1";
+      const HOME = ["#35466a", "#48525e", "#60656f", "#ffd1d1"];
+
+      // ledger rows (illustrative figures)
+      document.getElementById("ledger").innerHTML = [
+        ["Sales invoices", "48,210.00"], ["Supplier bills", "17,945.60"], ["Payroll", "21,300.00"], ["Rent", "4,500.00"],
+        ["Loan repayment", "3,120.00"], ["Subscriptions", "864.90"], ["Petty cash", "312.45"], ["Bank charges", "58.20"],
+      ].map((r) => `<div class="row" data-layout-allow-overlap><span data-layout-allow-overlap>${r[0]}</span><span data-layout-allow-overlap>${r[1]}</span><svg viewBox="0 0 60 60"><path d="M12 32 L26 45 L49 17" fill="none" stroke="#ffd1d1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="60 60"/></svg></div>`).join("");
+
+      // honeycomb texture for the lab panel
+      (function () {
+        let out = "";
+        for (let c = 0; c < 9; c++) for (let r = 0; r < 3; r++) {
+          const x = 30 + c * 112, y = 20 + r * 124 + (c % 2 ? 62 : 0);
+          out += `<g data-layout-allow-overflow transform="translate(${x} ${y})"><polygon class="cell" points="-35,-58 35,-58 70,0 35,58 -35,58 -70,0" fill="none" stroke="${PAPER}" stroke-opacity="0.2" stroke-width="3"/></g>`;
+        }
+        document.getElementById("comb").innerHTML = out;
+      })();
+
+      // Every time below is keyed to a spoken word in narration.mp3.
+      const tl = gsap.timeline({ paused: true });
+      const ft = (t, a, b, at) => tl.fromTo(t, a, b, at);
+      // The word reads light on navy first, then turns navy as its highlight sweeps in.
+      const box = (scope, at) => {
+        ft(`${scope} .hl i`, { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.inOut" }, at);
+        ft(`${scope} .hl b`, { color: PAPER }, { color: NAVY, duration: 0.12, ease: "none" }, at + 0.17);
+      };
+      const H = ["#h1", "#h2", "#h3", "#h4"];
+      const poly = (i) => `${H[i]} polygon`;
+      const place = (pos, at, dur, ease, stag = 0.05) =>
+        H.forEach((h, i) => tl.to(h, { x: pos[i][0], y: pos[i][1], scale: pos[i][2], duration: dur, ease }, at + i * stag));
+
+      // logo geometry, measured from the real logo file
+      const logo = (cx, cy, s) => [[-266.5, 139.5], [-107.5, 244.5], [76, 159.5], [183.5, 4]].map(([x, y]) => [cx + x * s, cy + y * s, s]);
+      const OPEN = logo(590, 625, 1.2);
+
+      gsap.set("#cloud, .hx", { svgOrigin: "0 0" });
+      gsap.set("#cloud", { x: 540, y: 730, scale: 0.5, opacity: 0 });
+      gsap.set(".num", { opacity: 0 });
+      H.forEach((h, i) => gsap.set(h, { x: OPEN[i][0], y: OPEN[i][1] - 160, scale: 0.7, opacity: 0 }));
+      gsap.set("#chrome", { opacity: 0 });
+
+      /* 1: ledger */
+      ft("#s1 .a", { y: 26 }, { y: 0, duration: 0.7, stagger: 0.08, ease: "power3.out" }, 0);
+      ft(".row", { opacity: 0.35 }, { opacity: 1, duration: 0.4, stagger: 0.05, ease: "none" }, 0);
+      ft(".row path", { strokeDashoffset: 60 }, { strokeDashoffset: 0, duration: 0.25, stagger: 0.17, ease: "power2.out" }, 0.5);
+      ft("#s1 .b", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.7, stagger: 0.14, ease: "expo.out" }, 2.72);
+      box("#s1", 3.8);
+      $(".row").forEach((r, i) => tl.to(r, { x: [70, -80, 40, -60, 80, -40, 70, -80][i], y: [30, 60, -26, 74, 18, 84, 10, 40][i], filter: "blur(9px)", opacity: 0.45, duration: 2.1, ease: "sine.inOut" }, 2.9));
+      tl.to("#s1 .in", { opacity: 0, duration: 0.3, ease: "power2.in" }, 5.0);
+
+      /* 2: four hexagons */
+      H.forEach((h, i) => tl.to(h, { y: OPEN[i][1], scale: 1.2, opacity: 1, duration: 0.8, ease: "expo.out" }, 5.3 + i * 0.12));
+      ft("#s2a .ln", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.1, ease: "power3.out" }, 5.65);
+      tl.to("#s2a", { opacity: 0, x: -40, duration: 0.3, ease: "power2.in" }, 7.9);
+      place([[228, 710, 0.9], [436, 840, 0.9], [644, 710, 0.9], [852, 840, 0.9]], 8.0, 0.9, "power3.inOut");
+      tl.to(".num", { opacity: 1, duration: 0.4, stagger: 0.1, ease: "none" }, 8.55);
+      ft("#s2b .ln", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.6, stagger: 0.12, ease: "expo.out" }, 8.3);
+      box("#s2b", 8.9);
+      tl.to("#s2 .in", { opacity: 0, duration: 0.3, ease: "power2.in" }, 9.95);
+
+      /* chapter rail */
+      const rail = (active, at, dur) => H.forEach((h, i) => {
+        const on = i === active;
+        tl.to(h, { x: 734 + i * 72, y: 262, scale: on ? 0.235 : 0.17, opacity: on ? 1 : 0.6, duration: dur, ease: "power3.inOut" }, at + i * 0.03);
+        tl.to(poly(i), { fill: on ? BLUSH : NAVY, strokeWidth: on ? 0 : 12, duration: dur, ease: "none" }, at + i * 0.03);
+      });
+      tl.to(".num", { opacity: 0, duration: 0.25, ease: "none" }, 10.0);
+      rail(0, 10.0, 0.9);
+      tl.to("#chrome", { opacity: 1, duration: 0.5, ease: "none" }, 10.5);
+      ft("#rule", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "expo.out" }, 10.5);
+
+      // Shared entrances, so every service scene builds the same way.
+      const pill = (s, at) => ft(`${s} .pill`, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45, ease: "power2.out" }, at);
+      const title = (s, at) => ft(`${s} h2 .ln`, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.14, ease: "power4.out" }, at);
+      // Rows arrive quiet, then light up on their word.
+      const rows = (ids, at) => ft(ids, { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.12, ease: "power3.out" }, at);
+      const lit = (id, from, to, at) => {
+        ft(`${id} p`, { color: from }, { color: to, duration: 0.3, ease: "none" }, at);
+        ft(`${id} svg`, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, at);
+      };
+
+      /* 3: VCFO */
+      pill("#s3", 11.2);
+      title("#s3", 12.4);
+      box("#s3", 13.7);
+      rows("#d1, #d2, #d3, #d4", 12.8);
+      ft("#s3 .sub", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, 15.3);
+      [18.0, 19.05, 20.1, 21.4].forEach((at, i) => lit(`#d${i + 1}`, "#8794a8", PAPER, at));
+      ft("#d1 .top", { x: 46 }, { x: 0, duration: 0.8, ease: "back.out(1.4)" }, 18.1);
+      ft("#d1 .bot", { x: -40 }, { x: 0, duration: 0.8, ease: "back.out(1.4)" }, 18.1);
+      ft("#d2 .draw", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.9, ease: "power1.inOut" }, 19.1);
+      ft("#d2 .dot", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, 19.95);
+      ft("#d3 .bar", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.55, stagger: 0.07, ease: "expo.out" }, 20.15);
+      ft("#d4 .draw", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.7, ease: "power1.out" }, 21.5);
+      ft("#d4 .dot", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.45, ease: "back.out(2.4)" }, 22.1);
+      ft("#d4 .ring", { scale: 0.4, opacity: 1, transformOrigin: "50% 50%" }, { scale: 1.7, opacity: 0, duration: 0.9, repeat: 2, ease: "power1.out" }, 22.2);
+      ft("#d4 .risk", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "none" }, 23.1);
+      tl.to("#s3 .in", { opacity: 0, y: -40, duration: 0.35, ease: "power2.in" }, 24.78);
+
+      /* 4: migration */
+      rail(1, 24.95, 0.6);
+      pill("#s4", 25.7);
+      title("#s4", 26.5);
+      box("#s4 h2", 27.95);
+      ft("#st1", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, 27.6);
+      const MESS = [[-26, 26, -5], [34, 6, 4], [-14, -30, -3], [28, -20, 6]];
+      $(".slip").forEach((s, i) => {
+        const [x, y, r] = MESS[i];
+        ft(s, { x: x * 8, y: y + 260, rotation: r * 3, opacity: 0, scale: 0.86 }, { x, y, rotation: r, opacity: 1, scale: 0.86, duration: 0.7, ease: "back.out(1.2)" }, 26.75 + i * 0.13);
+        tl.to(s, { x: x * 1.5, rotation: r * 1.35, duration: 2.4, ease: "sine.inOut" }, 28.0);
+        tl.to(s, { x: x * 0.6, rotation: r * 0.8, duration: 2.4, ease: "sine.inOut" }, 30.4);
+        tl.to(s, { x: 0, y: 0, rotation: 0, scale: 1, duration: 0.75, ease: "expo.inOut" }, 32.85 + i * 0.08);
+      });
+      tl.to(".slip .mess", { opacity: 0, duration: 0.25, ease: "none" }, 33.2);
+      ft(".slip .clean", { opacity: 0 }, { opacity: 1, duration: 0.35, stagger: 0.09, ease: "none" }, 33.4);
+      ft(".slip .rl", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, 33.6);
+      ft("#card", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, 33.65);
+      tl.to("#st1", { opacity: 0, duration: 0.25, ease: "none" }, 32.85);
+      ft("#st2", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }, 33.25);
+      ft(".slip .ck", { strokeDashoffset: 60 }, { strokeDashoffset: 0, duration: 0.35, ease: "power2.out", stagger: (i) => [0, 0.4, 0.8, 2.4][i] }, 34.1);
+      ft(".slip .wash", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.6, ease: "power3.inOut" }, 36.2);
+      tl.to("#s4 .in", { opacity: 0, y: -40, duration: 0.35, ease: "power2.in" }, 37.68);
+
+      /* 5: call. Bubbles are "typing" until their question is spoken. */
+      rail(2, 37.85, 0.6);
+      pill("#s5", 38.45);
+      title("#s5", 39.3);
+      box("#s5", 39.95);
+      ft("#s5 .sub", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, 40.8);
+      [["#q1", 39.8, 42.9], ["#q2", 40.05, 43.85], ["#q3", 40.3, 44.8]].forEach(([q, at, say]) => {
+        ft(q, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.55, ease: "back.out(1.3)" }, at);
+        ft(`${q} .dots i`, { y: 0 }, { y: -14, duration: 0.3, stagger: { each: 0.12, repeat: Math.floor((say - at - 0.9) / 0.6) * 2 + 1, yoyo: true }, ease: "sine.inOut" }, at + 0.35);
+        tl.to(`${q} .dots`, { opacity: 0, duration: 0.15, ease: "none" }, say - 0.05);
+        ft(`${q} .t`, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, say + 0.08);
+      });
+      tl.to("#s5 .in", { opacity: 0, duration: 0.25, ease: "power2.in" }, 46.7);
+
+      /* 6: the blush hexagon opens into the lab */
+      tl.to("#h4", { opacity: 1, duration: 0.15, ease: "none" }, 46.75);
+      tl.to(poly(3), { fill: BLUSH, strokeWidth: 0, duration: 0.15, ease: "none" }, 46.75);
+      tl.to("#h4", { x: 540, y: 960, scale: 10.5, duration: 0.85, ease: "power3.inOut" }, 46.8);
+      tl.to("#brand", { color: NAVY, duration: 0.2, ease: "none" }, 47.05);
+      tl.to("#rule", { backgroundColor: NAVY, duration: 0.2, ease: "none" }, 47.05);
+      pill("#s6", 47.7);
+      title("#s6", 48.75);
+      rows("#w1, #w2, #w3", 49.2);
+      ft("#panel", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 49.6);
+      ft("#comb .cell", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.7, stagger: 0.05, ease: "power3.out" }, 49.8);
+      ft("#s6 .sub", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, 50.0);
+      [51.0, 51.95, 53.05].forEach((at, i) => {
+        lit(`#w${i + 1}`, "#6b6470", NAVY, at);
+        ft(`#w${i + 1} .cell`, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.45, stagger: 0.1, ease: "back.out(1.7)" }, at + 0.05);
+      });
+      tl.to("#comb", { opacity: 0.35, duration: 0.5, ease: "none" }, 54.3);
+      ft("#what", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, 54.45);
+      tl.to("#s6 .in", { opacity: 0, duration: 0.3, ease: "power2.in" }, 58.55);
+
+      /* 7: four ways, one result */
+      tl.to("#chrome", { opacity: 0, duration: 0.25, ease: "none" }, 58.55);
+      const listY = [435, 785, 1135, 1485];
+      [0, 1, 2].forEach((i) => { tl.set(H[i], { x: 228, y: listY[i], scale: 0.9, opacity: 1 }, 58.35); tl.set(poly(i), { fill: HOME[i], strokeWidth: 3 }, 58.35); });
+      tl.to("#h4", { x: 228, y: listY[3], scale: 0.9, duration: 0.9, ease: "power3.inOut" }, 58.65);
+      tl.to(".num", { opacity: 1, duration: 0.25, ease: "none" }, 59.4);
+      ft(".way", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.5, stagger: 0.12, ease: "power3.out" }, 59.35);
+      tl.to("#ways", { opacity: 0, duration: 0.25, ease: "power2.in" }, 60.95);
+      tl.to(".num", { opacity: 0, duration: 0.25, ease: "none" }, 60.95);
+      place(logo(540, 730, 0.66), 61.0, 0.8, "expo.inOut", 0.05);
+      H.forEach((h, i) => tl.to(poly(i), { strokeWidth: 0, duration: 0.3, ease: "none" }, 61.45));
+      tl.to("#cloud", { scale: 0.66, opacity: 1, duration: 0.8, ease: "power3.out" }, 61.45);
+      ft("#clar .ln", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.12, ease: "power3.out" }, 61.7);
+      box("#clar", 62.35);
+      tl.to("#clar", { opacity: 0, y: -30, duration: 0.3, ease: "power2.in" }, 63.45);
+      ft("#wm", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 63.8);
+      ft("#tag", { opacity: 0 }, { opacity: 1, duration: 1.0, ease: "sine.out" }, 65.4);
+      ft("#url", { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "sine.out" }, 66.6);
+
+      window.__timelines["main"] = tl;
+
+    </script>
+  </body>
+</html>
